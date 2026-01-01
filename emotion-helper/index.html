@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Emotion-Based Daily Helper</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.6s ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up {
+      animation: none;
+    }
+  }
+
+  .focus-ring:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+  }
+</style>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col items-center justify-center px-6">
+
+<main class="w-full max-w-xl fade-up" role="main">
+
+<h1 class="text-3xl font-light mb-2 text-center">
+  How are you feeling right now?
+</h1>
+
+<p class="text-gray-600 mb-8 text-center">
+  Choose what feels closest. There is no wrong answer.
+</p>
+
+<nav class="grid grid-cols-2 gap-4" aria-label="Emotion selection">
+  <a class="card focus-ring" href="emotions/lonely.html">🧍 Lonely</a>
+  <a class="card focus-ring" href="emotions/missing.html">💭 Missing Someone</a>
+  <a class="card focus-ring" href="emotions/disappointed.html">💔 Didn’t Get What I Wanted</a>
+  <a class="card focus-ring" href="emotions/depressed.html">🌑 Depressed</a>
+  <a class="card focus-ring" href="emotions/sad.html">🌧️ Sad</a>
+  <a class="card focus-ring" href="emotions/overwhelmed.html">😵 Overwhelmed</a>
+  <a class="card focus-ring" href="emotions/tired.html">😴 Tired</a>
+</nav>
+
+<a href="ai/index.html"
+   class="block mt-10 text-center underline text-gray-700 focus-ring"
+   aria-label="Open AI reflection chat">
+  Talk to a quiet AI
+</a>
+
+</main>
+
+<footer class="mt-12 text-xs text-gray-500 text-center">
+  © <span id="year"></span> Atharva. All rights reserved.<br>
+  This is not therapy or professional help.
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<style>
+.card {
+  background: white;
+  padding: 1.2rem;
+  border-radius: 1rem;
+  text-align: center;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+}
+.card:active {
+  transform: translateY(0);
+}
+</style>
+
+</body>
+</html>

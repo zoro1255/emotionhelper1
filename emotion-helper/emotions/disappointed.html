@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disappointed</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-red-50 min-h-screen flex items-center justify-center px-6">
+<main class="w-full max-w-2xl">
+<h1 class="text-2xl font-light mb-3">Not getting what you wanted still hurts.</h1>
+
+<textarea id="t"
+class="w-full h-64 p-4 rounded-2xl shadow focus:ring-4 focus:ring-red-300"
+placeholder="I hoped for..."></textarea>
+
+<a href="../index.html" class="inline-block mt-8 underline text-red-700 focus:ring-2 focus:ring-red-400">← Exit</a>
+</main>
+
+<script>
+const t=document.getElementById("t");
+t.value=localStorage.getItem("disappointed")||"";
+t.oninput=()=>localStorage.setItem("disappointed",t.value);
+</script>
+</body>
+</html>

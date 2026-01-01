@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lonely</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+.fade-in { animation: fadeIn .6s ease-out }
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { animation: none }
+}
+</style>
+</head>
+
+<body class="bg-blue-50 min-h-screen flex flex-col items-center px-6 py-10 fade-in">
+
+<main class="w-full max-w-2xl">
+
+<h2 class="text-2xl font-light mb-2">
+  Feeling lonely doesn’t mean something is wrong with you.
+</h2>
+
+<label for="journal" class="sr-only">
+  Write your thoughts
+</label>
+
+<textarea id="journal"
+  aria-label="Loneliness journal"
+  class="w-full h-64 p-4 rounded-2xl shadow focus:outline-none focus:ring-4 focus:ring-blue-300"
+  placeholder="Write anything you want..."></textarea>
+
+<a href="../index.html"
+   class="inline-block mt-8 underline text-blue-700 focus-ring"
+   aria-label="Return to home">
+  ← Exit
+</a>
+
+</main>
+
+<script>
+const t = document.getElementById("journal");
+t.value = localStorage.getItem("lonely") || "";
+t.addEventListener("input", () => {
+  localStorage.setItem("lonely", t.value);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sad</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-sky-50 min-h-screen flex items-center justify-center px-6">
+<main class="w-full max-w-2xl">
+<h1 class="text-2xl font-light mb-3">Sadness deserves space.</h1>
+
+<textarea id="t"
+class="w-full h-64 p-4 rounded-2xl shadow focus:ring-4 focus:ring-sky-300"
+placeholder="I feel sad because..."></textarea>
+
+<a href="../index.html" class="inline-block mt-8 underline text-sky-700 focus:ring-2 focus:ring-sky-400">← Exit</a>
+</main>
+
+<script>
+const t=document.getElementById("t");
+t.value=localStorage.getItem("sad")||"";
+t.oninput=()=>localStorage.setItem("sad",t.value);
+</script>
+</body>
+</html>
